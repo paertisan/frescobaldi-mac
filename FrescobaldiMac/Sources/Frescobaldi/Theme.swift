@@ -55,7 +55,8 @@ extension EditorTheme {
     }
 
     static let builtIn: [EditorTheme] = [
-        ivory, charcoal, everforest, everforestLight, nord, catppuccinFrappe, catppuccinLatte, monokai, system,
+        ivory, charcoal, writerLight, writerDark, everforest, everforestLight, nord, catppuccinFrappe, catppuccinLatte,
+        monokai, system,
     ]
 
     /// Ivory and Charcoal: warm neutrals with one clay accent, after the

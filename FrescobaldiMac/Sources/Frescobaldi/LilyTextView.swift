@@ -3,7 +3,7 @@ import FrescobaldiCore
 
 /// The LilyPond source editor: an NSTextView on TextKit 1 with code-editor
 /// behavior (auto-indent, soft tabs, comment toggling, line shifting).
-final class LilyTextView: NSTextView {
+final class LilyTextView: NSTextView, NSLayoutManagerDelegate {
     var indentWidth: Int { Preferences.indentWidth }
 
     /// Configures a plain-text code editor. Call once after creation.
@@ -32,7 +32,18 @@ final class LilyTextView: NSTextView {
         drawsBackground = true
         // Room between the line numbers and the text, and above the first line.
         textContainerInset = NSSize(width: 10, height: 12)
+        // Line spacing is the layout's (see `lineSpacingAfterGlyphAt`), not an attribute of the text.
+        layoutManager?.delegate = self
         applyStyle()
+    }
+
+    /// The line spacing setting, as room under each line: every line gets it
+    /// whatever its attributes, so text put in by a tool or a paste is spaced
+    /// like the rest, and nothing about spacing is ever stored in the text.
+    func layoutManager(_ layoutManager: NSLayoutManager, lineSpacingAfterGlyphAt glyphIndex: Int,
+                       withProposedLineFragmentRect rect: NSRect) -> CGFloat {
+        let extra = Preferences.editorLineSpacing - 1
+        return extra > 0 ? (rect.height * CGFloat(extra)).rounded() : 0
     }
 
     /// Font and theme colors. Call again when the settings change.
@@ -51,6 +62,8 @@ final class LilyTextView: NSTextView {
             storage.addAttribute(.font, value: EditorStyle.font, range: all)
             storage.addAttribute(.foregroundColor, value: theme.foreground, range: all)
             storage.endEditing()
+            // The line spacing may have changed with the settings.
+            layoutManager?.invalidateLayout(forCharacterRange: all, actualCharacterRange: nil)
         }
         needsDisplay = true
     }

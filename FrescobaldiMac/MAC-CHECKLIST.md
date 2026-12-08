@@ -130,6 +130,14 @@ sheet with absolute includes of a music font) and generated projects.
       with the transparent titlebar after leaving full screen).
 - [x] Theme browser: search, Light/Dark/All filter, previews; picking a
       theme applies it at once.
+- [x] The Writer look, launched with `--args -editorFontName "iA Writer
+      Mono S" -editorLineSpacing 1.5 -lightTheme writer-light -darkTheme
+      writer-dark` in both appearances: the bundled font loads from the
+      app bundle, lines are spaced 1.5 (wrapped lines too), the gutter
+      numbers stay on their lines, engraving and the PDF beside it work.
+- [ ] View > Use the Writer Look and the Settings button (they write the
+      four settings; not clicked, to keep the stored preferences), and
+      the Line spacing picker.
 - [ ] Switching the system between light and dark mode while the app runs
       (handled via `NSApp.effectiveAppearance`; not switched in testing).
 - [x] Project sidebar on the Mahler project: main file from the master

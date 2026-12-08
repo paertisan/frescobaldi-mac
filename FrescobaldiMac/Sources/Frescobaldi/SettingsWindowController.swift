@@ -156,6 +156,7 @@ private struct ArchitectureBadge: View {
 struct EditorSettingsView: View {
     @AppStorage(Preferences.Key.editorFontName) private var fontName = Preferences.defaultFontName
     @AppStorage(Preferences.Key.editorFontSize) private var fontSize = 13.0
+    @AppStorage(Preferences.Key.editorLineSpacing) private var lineSpacing = 1.0
     @AppStorage(Preferences.Key.lightTheme) private var lightTheme = Preferences.defaultLightTheme
     @AppStorage(Preferences.Key.darkTheme) private var darkTheme = Preferences.defaultDarkTheme
     @State private var choosing: ThemeSlot?
@@ -177,6 +178,11 @@ struct EditorSettingsView: View {
                     Text("\(Int(fontSize)) pt").monospacedDigit()
                     Stepper("Font size", value: $fontSize, in: 8...36, step: 1).labelsHidden()
                 }
+                Picker("Line spacing", selection: $lineSpacing) {
+                    Text("Solid").tag(1.0)
+                    Text("Relaxed").tag(1.25)
+                    Text("Open").tag(1.5)
+                }
                 LabeledContent("Indent width") {
                     Text(indentWidth == 1 ? "1 space" : "\(indentWidth) spaces").monospacedDigit()
                     Stepper("Indent width", value: $indentWidth, in: 1...8).labelsHidden()
@@ -186,6 +192,10 @@ struct EditorSettingsView: View {
             Section {
                 ThemeSlotRow(title: "Light mode", themeID: lightTheme) { choosing = .light }
                 ThemeSlotRow(title: "Dark mode", themeID: darkTheme) { choosing = .dark }
+                LabeledContent("Writer look") {
+                    Button("Use the Writer Look") { WriterLook.apply() }
+                        .disabled(WriterLook.isOn)
+                }
             } header: {
                 Text("Theme")
             } footer: {
@@ -205,6 +215,7 @@ struct EditorSettingsView: View {
         .onChange(of: lightTheme) { notify() }
         .onChange(of: darkTheme) { notify() }
         .onChange(of: fontSize) { notify() }
+        .onChange(of: lineSpacing) { notify() }
         .onChange(of: indentWidth) { notify() }
         .onChange(of: showLineNumbers) { notify() }
     }

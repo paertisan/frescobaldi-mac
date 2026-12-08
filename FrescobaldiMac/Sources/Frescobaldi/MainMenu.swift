@@ -188,6 +188,8 @@ enum MainMenu {
         add(menu, "Fit Width", #selector(DocumentWindowController.zoomToFitPreview(_:)), "0")
         add(menu, "Adjust Objects in Preview", #selector(DocumentWindowController.toggleAdjust(_:)), "a", [.command, .shift])
         menu.addItem(.separator())
+        add(menu, "Use the Writer Look", #selector(AppDelegate.useWriterLook(_:)))
+        menu.addItem(.separator())
         add(menu, "Show Toolbar", #selector(NSWindow.toggleToolbarShown(_:)), "t", [.command, .option])
         add(menu, "Customize Toolbar…", #selector(NSWindow.runToolbarCustomizationPalette(_:)))
         menu.addItem(.separator())

@@ -14,6 +14,7 @@ enum Preferences {
         static let editorFontName = "editorFontName"
         static let lightTheme = "lightTheme"
         static let darkTheme = "darkTheme"
+        static let editorLineSpacing = "editorLineSpacing"
     }
 
     /// Cascadia Code if it's installed (it has coding ligatures; Cascadia Mono
@@ -33,6 +34,7 @@ enum Preferences {
             Key.editorFontName: defaultFontName,
             Key.lightTheme: defaultLightTheme,
             Key.darkTheme: defaultDarkTheme,
+            Key.editorLineSpacing: 1.0,
         ])
     }
 
@@ -50,6 +52,12 @@ enum Preferences {
     /// The editor font family ("" = the system's monospaced font).
     static var editorFontName: String { UserDefaults.standard.string(forKey: Key.editorFontName) ?? "" }
 
+    /// The height of a line of code in the editor, as a multiple of the font's own: 1 is set solid.
+    static var editorLineSpacing: Double {
+        let stored = UserDefaults.standard.double(forKey: Key.editorLineSpacing)
+        return stored >= 1 ? min(stored, 2) : 1
+    }
+
     static var editorFont: NSFont {
         let stored = UserDefaults.standard.double(forKey: Key.editorFontSize)
         let size = CGFloat(stored > 4 ? stored : 13)
@@ -64,6 +72,8 @@ enum Preferences {
     /// Installed fixed-pitch font families, for the font setting.
     static func monospacedFontFamilies() -> [String] {
         NSFontManager.shared.availableFontFamilies.filter { family in
+            // The bundled writer's face is fixed-pitch, though its Latin subset no longer says so.
+            if family == WriterLook.fontFamily { return true }
             guard !family.hasPrefix("."),
                   let font = NSFontManager.shared.font(withFamily: family, traits: [], weight: 5, size: 13)
             else { return false }

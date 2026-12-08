@@ -49,6 +49,7 @@ cp "$BIN/frescobaldi-mcp" "$APP/Contents/Helpers/frescobaldi-mcp"
 cp "$ROOT/Info.plist" "$APP/Contents/Info.plist"
 cp -R "$ROOT/Resources/Templates" "$APP/Contents/Resources/Templates"
 cp -R "$ROOT/Resources/Themes" "$APP/Contents/Resources/Themes"
+cp -R "$ROOT/Resources/Fonts" "$APP/Contents/Resources/Fonts"
 # Preview links for dragging objects (passed with -dinclude-settings).
 cp -R "$ROOT/Resources/LilyPond" "$APP/Contents/Resources/LilyPond"
 cp "$ROOT/Resources/python/fmac_lytool.py" "$APP/Contents/Resources/python/"

@@ -492,7 +492,19 @@ whole window: editor, syntax, gutter, current line, toolbar, sidebar,
 issues panel and the area around the PDF, and gives the window the
 matching light or dark appearance.
 
-Built in: Ivory and Charcoal (the defaults; see [Design](#design)), and
+**The Writer look.** View > Use the Writer Look (also a button in
+Settings > Editor) sets the editor up like a plain writing app: the
+bundled iA Writer Mono (`Resources/Fonts`, SIL OFL 1.1, registered for
+the app only at launch), Open line spacing, and the Writer Light and
+Writer Dark themes, which keep the page quiet (near-white or near-black,
+grey comments, three muted syntax colors, a blue caret, no current-line
+band). It is the same look as Writing mode in the Lattice fork, so a
+paper and its music examples read alike. It only sets those four
+settings; change any of them afterwards as usual. Settings > Editor >
+Line spacing (Solid, Relaxed, Open) works with every font and theme.
+
+Built in: Ivory and Charcoal (the defaults; see [Design](#design)),
+Writer Light and Writer Dark, and
 from each project's official palette Everforest Dark and Light, Nord,
 Catppuccin Frappé and Latte, Monokai, and System (the system colors). Plus the 326 themes of the
 [Rainglow](https://github.com/rainglow/jetbrains) collection (MIT, Dayle

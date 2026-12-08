@@ -11,10 +11,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         Preferences.registerDefaults()
+        // Before any editor asks for its font.
+        WriterLook.registerFonts()
         NSApp.mainMenu = MainMenu.build(delegate: self)
         // Window tabs: File > New Tab and the tab bar follow the system setting.
         NSWindow.allowsAutomaticWindowTabbing = true
         refreshLilyPondVersion()
+    }
+
+    /// View > Use the Writer Look: the writer's font, line spacing and themes, together.
+    @objc func useWriterLook(_ sender: Any?) {
+        WriterLook.apply()
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
